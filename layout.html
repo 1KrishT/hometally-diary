@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi" data-theme="dark" data-build="@VERSION@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181715">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HomeTally">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>html{background:#181715}html[data-theme=light]{background:#FAF8F3}</style>
+<script>
+function setTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#FAF8F3':'#181715';
+}
+try{if(new URLSearchParams(location.search).get('demo')!=='1'&&localStorage.getItem('ht-theme')==='light')setTheme('light')}catch{}
+</script>
+<title>HomeTally • घर का हिसाब</title>
+<meta name="description" content="A household calendar for deliveries, bills, leave and recharges. घर का हिसाब हिंदी या English में रखें।">
+<style>
+@font-face{font-family:Diary;src:url(data:font/woff;base64,FONTNU) format("woff");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Hindi;src:url(data:font/woff;base64,FONTHI) format("woff");font-weight:100 900;font-display:swap}
+@STYLE@
+</style>
+</head>
+<body>
+<div id="installStrip"></div>
+<div id="banner"></div><div role="status" id="protection"></div>
+<div class="page"><header></header><nav></nav><div id="renewals"></div><main></main></div>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div id="feedback" role="status"></div>
+<div id="updateNotice" role="status"></div>
+<input type="file" id="importer" accept=".json,application/json" hidden>
+<script>
+'use strict';
+@ICONS@
+@APP@
+@PWA@
+@SAFETY@
+@ROUTINE@
+@LEDGER@
+@TOOLS@
+const storageReady=demo?(data=real=sample(),selected=data[0]?.id,month=currentPeriod(),Promise.resolve()):initializeRecords();
+render();reveal();
+</script>
+<!--
+@LICENSES@
+-->
+</body>
+</html>
