@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi" data-theme="dark" data-build="751c014d48644a6a">
+<html lang="hi" data-theme="dark" data-build="ba3bdc4a1f2a9c61">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,7 +17,8 @@ function setTheme(theme){
  document.documentElement.dataset.theme=theme;
  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#FAF8F3':'#181715';
 }
-try{if(new URLSearchParams(location.search).get('demo')!=='1'&&localStorage.getItem('ht-theme')==='light')setTheme('light')}catch{}
+const params=new URLSearchParams(location.search),tourLink=params.get('tour')==='1';
+try{if(!tourLink&&params.get('demo')!=='1'&&localStorage.getItem('ht-theme')==='light')setTheme('light')}catch{}
 </script>
 <title>HomeTally • घर का हिसाब</title>
 <meta name="description" content="A household calendar for deliveries, bills, leave and recharges. घर का हिसाब हिंदी या English में रखें।">
@@ -497,6 +498,98 @@ dialog .cutoff{font-size:.96rem;padding-left:12px;border-left:3px solid var(--am
 .first-date input,#effective-box input{max-width:100%}
 @media(max-width:380px){.small-actions .link{padding:5px 2px}.special-grid input{padding:6px}.today-actions button{padding:6px}}
 
+/* Empty diary and the hands-on milk bill. */
+main:has(.welcome),main.guided{display:block;max-width:970px;margin:clamp(20px,6vh,72px) auto 0}
+body:has(.welcome,.guide-panel) #installStrip{display:none}
+.welcome,.guide-panel{display:grid;align-items:center;gap:clamp(28px,5vw,70px);padding:clamp(32px,5vw,68px)}
+.welcome{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:linear-gradient(110deg,#fff 50%,#f6f8ef)}
+.welcome-text{grid-area:1/1;min-width:0}
+.welcome h2,.guide-copy h2{font-weight:900;font-size:clamp(1.85rem,3.4vw,2.75rem);line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+:lang(hi) :is(.welcome h2,.guide-copy h2){line-height:1.34;letter-spacing:0}
+.eyebrow{font-weight:850;color:var(--forest);font-size:1rem;margin-bottom:12px}
+.welcome-text p,.guide-panel p{font-size:1.1rem;color:var(--muted);line-height:1.6;margin-top:18px}
+.diary-art{position:relative;isolation:isolate;margin:auto;width:100%;max-width:308px;aspect-ratio:1.16;display:grid;place-items:center}
+.diary-art:before{content:"";position:absolute;inset:0 4%;border-radius:48% 52% 58% 42%;background:var(--green);transform:rotate(-14deg);z-index:-1}
+.diary-art .book{width:100%;height:auto;max-width:none;transform:translateX(4%)}
+.diary-art svg+svg{position:absolute;width:38%;height:auto;bottom:4%;left:-6%;transform:rotate(-10deg)}
+.first-actions,.guide-nav,.preview-pair{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.first-actions{margin-top:28px}
+.first-actions button{padding:12px 18px;min-height:52px;font-size:1.04rem}
+.first-actions .outline,.preview-pair .outline{margin:0}
+.welcome p.hint,.guide-panel p.hint,.demo-note{font-size:.96rem;margin-top:14px;line-height:1.5}
+.hint{display:flex;align-items:flex-start;gap:7px}
+.hint svg{color:var(--forest);flex:none;margin-top:3px}
+.hint strong{color:var(--ink)}
+body:has(.welcome) header .settings{outline:2px solid var(--forest);outline-offset:2px;color:var(--forest)}
+.service-picks{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.service-picks button{flex-direction:column;gap:6px;padding:14px 4px}
+.guide-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.guide-panel>*{min-width:0}
+.guide-copy h2:focus{outline:none}
+.guide-copy .eyebrow{display:flex;align-items:center;gap:12px}
+.guide-copy .eyebrow:after{content:"";display:block;height:3px;width:70px;background:var(--line);border-radius:6px;background-image:linear-gradient(to right,var(--forest) var(--progress,33%),transparent 0)}
+.practice-month{--progress:67%}.guide-result{--progress:100%}
+.guide-form,.practice-slip{padding:22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.guide-form input{background:var(--card,#fff);font-size:1.4rem;font-weight:800}
+.guide-service{display:flex;align-items:center;gap:10px;margin-bottom:14px;text-align:left}
+.guide-service strong,.guide-service span{display:block}
+.guide-service strong{font-size:1.24rem}.guide-service span{color:var(--muted)}
+.guide-nav{justify-content:center;gap:28px;margin-top:12px}
+.guide-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:1.03rem;padding:5px 0}
+.guide-line span{color:var(--muted)}.guide-line strong{text-align:right}
+.guide-line.deduction,.guide-line.deduction span{color:var(--red)}
+.guide-math{margin-top:22px}
+.guide-panel .due{border-top:2px dashed var(--line);padding-top:10px;margin-top:6px}
+.guide-panel .due strong{font-size:1.75rem;color:var(--forest);line-height:1.2}
+.practice-calendar .grid{margin:0}
+.practice-calendar .grid .day{display:flex;min-width:0;min-height:0;align-items:center;justify-content:center;height:clamp(38px,3.6vw,49px);font-size:1.04rem;border-radius:9px}
+.practice-calendar .day:nth-child(8){grid-column:var(--start)}
+.practice-calendar .day.guide-date.normal{outline:2.5px solid var(--amber);outline-offset:0;background:#ffe2a0;color:#502d00;font-weight:900}
+.practice-calendar .guide-date.skip{outline:2px solid var(--red)}
+.practice-calendar .guide-date.skip svg{right:1px;bottom:1px}
+.practice-calendar .wide{margin-top:15px}
+.practice-calendar .guide-date:focus-visible{outline-offset:3px}
+.preview-pair{margin:18px 0 10px;gap:8px}
+.preview-pair button{flex:1;min-width:94px;line-height:1.35;padding-inline:6px;font-size:.94rem}
+.guide-message{white-space:pre-wrap;font-size:1.04rem;border-radius:14px;background:var(--green);padding:16px;line-height:1.55}
+@media(max-width:850px){
+ main:has(.welcome),main.guided{margin-top:14px;max-width:550px}
+ .welcome,.guide-panel{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,5vw,34px)}
+ .guide-panel>*{width:100%}
+ .welcome{text-align:center;background:white}
+ .diary-art{width:clamp(128px,23vh,195px)}
+ .first-actions,.hint{justify-content:center}
+ .guide-math{margin-top:10px}
+ .guide-copy h2,.welcome h2{font-size:1.85rem}
+ .welcome-text p,.guide-panel p{font-size:1.04rem;margin-top:10px}
+ .guide-panel .eyebrow{margin-bottom:6px}
+ .guide-panel .guide-service{margin-bottom:9px}
+}
+@media(max-width:510px){
+ .first-actions{flex-direction:column;gap:10px;margin-top:20px}
+ .first-actions button{width:100%;min-height:48px}
+ .welcome,.guide-panel{gap:16px;border-radius:19px}
+ .welcome-text p.hint{font-size:.94rem}
+ .welcome h2,.guide-copy h2{font-size:1.6rem}
+ .guide-form,.practice-slip{padding:15px}
+ .guide-nav{gap:16px;margin-top:4px}
+ .practice-calendar .grid{gap:4px}
+ .practice-calendar .grid .day{height:clamp(33px,10vw,44px)}
+ .practice-calendar .grid strong{font-size:.87rem;padding-bottom:0}
+ .guide-panel .due strong{font-size:1.48rem}
+ .guide-line{font-size:1rem;padding:3px 0}
+ .guide-panel .due{padding-top:5px}
+}
+@media(max-width:375px),(max-height:690px){
+ .diary-art{max-width:125px}
+ .welcome,.guide-panel{padding:15px}
+ main:has(.welcome),main.guided{margin-top:6px}
+ .welcome .eyebrow{margin-bottom:5px}
+ .welcome h2,.guide-copy h2{font-size:1.42rem}
+ .welcome-text p,.guide-panel p{font-size:1rem}
+ .preview-pair button{font-size:.9rem}
+}
+
 </style>
 </head>
 <body>
@@ -569,7 +662,7 @@ function money(n){
 }
 const round=n=>Math.round(n*1000)/1000;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-let today=key(new Date()),month=today.slice(0,7),demo=new URLSearchParams(location.search).get('demo')==='1',demoBoot=demo,hi=true,undo=null,timeout,selected,storageError=false,pendingUPI=null;
+let today=key(new Date()),month=today.slice(0,7),demo=tourLink||params.get('demo')==='1',demoBoot=demo,hi=!tourLink,undo=null,timeout,selected,storageError=false,pendingUPI=null;
 const t=(h,e)=>hi?h:e;
 // Reuse the small set of date formats across all 31 calendar cells.
 const formats=new Map();
@@ -760,11 +853,13 @@ function themeButton(){
 function header(){
  installUI();updateUI();
  document.documentElement.lang=t('hi','en');document.title=t('HomeTally • घर का हिसाब','HomeTally');
- $('#banner').innerHTML=demo?`<div class="demo">${t('डेमो मोड','Demo Mode')} • ${btn('demo',t('डेमो बंद करें','Exit Demo'))}</div>`:storageError?`<div class="demo">${t('हिसाब सेव नहीं हो रहा। सेटिंग्स में कॉपी जाँचें।','Unable to save. Check backups in Settings.')}</div>`:'';
+ $('#banner').innerHTML=walk?.step===0?'':demo?`<div class="demo">${t('डेमो मोड','Demo Mode')} • ${btn('demo',t('डेमो बंद करें','Exit Demo'))}</div>`:storageError?`<div class="demo">${t('हिसाब सेव नहीं हो रहा। सेटिंग्स में कॉपी जाँचें।','Unable to save. Check backups in Settings.')}</div>`:'';
  $('header').innerHTML=`<div class="brand">${art('home',36)}<h1>HomeTally</h1>${t('<span><b>• </b>घर का हिसाब</span>','')}</div>
  <div class="top"><div class="lang">${btn('hi','हिंदी',hi?'chosen':'','aria-pressed="'+hi+'"')}${btn('en','EN',!hi?'chosen':'','aria-pressed="'+!hi+'"')}</div>
  ${themeButton()}${iconBtn('settings','settings',t('सेटिंग्स','Settings'),'settings')}</div>`;
  const nav=$('nav'),x=nav.scrollLeft;
+ nav.hidden=Boolean(walk)||!data.length;
+ if(nav.hidden){nav.replaceChildren();return}
  nav.innerHTML=data.filter(s=>!s.stopped||s.id===selected).map(s=>btn('select',art(s.icon,34)+esc(nameOf(s)),'pill '+(s.id===selected?'current':''),`data-id="${s.id}" aria-pressed="${s.id===selected}"`)).join('')+btn('new',ic('plus',20)+t('नया जोड़ें','Add New'),'pill add');
  nav.scrollLeft=x
 }
@@ -863,8 +958,11 @@ function render(){
  $('#renewals').replaceChildren();
  if(recovering){$('main').innerHTML='<p class="empty">'+t('हिसाब खुल रहा है…','Opening diary…')+'</p>';return}
  header();storageWarning();
+ $('main').classList.toggle('guided',Boolean(walk));
+ if(walk){drawGuide();return}
  if(storageError&&!demo&&!data.length){$('main').innerHTML='<div class="empty">'+btn('settings',t('पुराना हिसाब खोलें','Recover your diary'),'soft')+'</div>';return}
  const s=active(),reminders=data.filter(x=>x.type==='remind'&&!x.stopped);
+ if(!s&&!data.length&&!demo){welcome();return}
  if(!s){$('main').innerHTML='<section class="card empty">'+btn('new',ic('plus')+t('नया जोड़ें','Add New'),'primary')+'</section>';return}
  const bills=new Map();
  for(const service of data)if(relevant(service,month))bills.set(service.id,bill(service));
@@ -884,6 +982,7 @@ function show(title,content){
 function updateDemoURL(on){
  try{
   const url=new URL(location.href);
+  url.searchParams.delete('tour');url.searchParams.delete('add');
   if(on)url.searchParams.set('demo','1');else url.searchParams.delete('demo');
   history.replaceState(null,'',url.pathname+url.search+url.hash)
  }catch{}
@@ -1003,8 +1102,8 @@ function serviceLabels(s,title,measure){
  }
  return labels
 }
-function editor(id,fromBill=false){
- const s=id?data.find(x=>x.id===id):{...defaults()[0],id:'',hi:'',en:'',unitHi:'',unitEn:'',rate:'',icon:'other',vendorName:'',vendorPhone:''};
+function editor(id,fromBill=false,preset=null){
+ const s=id?data.find(x=>x.id===id):preset?{...preset,id:''}:{...defaults()[0],id:'',hi:'',en:'',unitHi:'',unitEn:'',rate:'',icon:'other',vendorName:'',vendorPhone:''};
  if(!s||(fromBill&&s!==active()))return;
  const titleKey=t('hi','en'),unitKey=t('unitHi','unitEn');
  const decimal='type="number" inputmode="decimal" min="0" step=".01" max="99999999" required';
@@ -1021,11 +1120,13 @@ function editor(id,fromBill=false){
  ${field(t('महीने में कितनी छुट्टी बिना कटौती?','Free leave days per month'),'free',s.free,'type="number" inputmode="numeric" min="0" max="31" required')}
  </div>
  <div data-kind="remind" class="stack">${field(t('कितने महीने में?','Cycle in months'),'cycle',s.cycle,'type="number" inputmode="numeric" min="1" max="120" required')}${field(t('पिछली बार कब भरा?','Last paid date'),'last',s.last,'type="date" max="'+today+'" min="1900-01-01"')}</div>
+ ${preset?'<details class="weekly vendor-details"><summary>'+t('WhatsApp और UPI (ज़रूरी नहीं)','WhatsApp and UPI (optional)')+'</summary><div class="stack">':''}
  ${field(t('किसे पैसे देते हैं? (ज़रूरी नहीं)','Vendor name (optional)'),'vendorName','','autocomplete="off" maxlength="60"')}
  ${field(t('उनका UPI ID (ज़रूरी नहीं)','Vendor UPI ID (optional)'),'vendorUpi','','type="text" inputmode="email" autocomplete="off" maxlength="100" placeholder="name@okaxis" aria-describedby="upi-help upi-message"')}
  <small id="upi-help" class="muted">${t('जैसे name@okaxis या 9876543210@ybl','e.g., name@okaxis or 9876543210@ybl')}</small><small id="upi-message" role="status" hidden></small>
  ${field(t('उनका फ़ोन नंबर (ज़रूरी नहीं)','Vendor phone number (optional)'),'vendorPhone','','type="tel" autocomplete="off" inputmode="numeric" aria-describedby="phone-message" placeholder="'+t('10 अंक, बिना +91','10 digits, no +91')+'"')}
  <small id="phone-message" role="status" hidden></small>
+ ${preset?'</div></details>':''}
  ${s.legacyContact?`<small class="muted">${t('पुराना नंबर','Previous number')} · ${esc(s.legacyContact)}. ${t('कॉल और चैट के लिए यह नंबर बंद है।','Calls and direct chats are disabled for this number.')}</small>`:''}
  <button class="primary wide">${t('सेव करें','Save')}</button>
  ${s.contacts?.length?'<details class="weekly"><summary>'+t('पुराने संपर्क','Previous contacts')+'</summary>'+s.contacts.map(c=>'<p>'+esc(c.name)+' · '+esc(c.phone)+' · '+shortDate(c.until)+'</p>').join('')+'</details>':''}
@@ -1061,6 +1162,7 @@ function editor(id,fromBill=false){
  }
  const phone=e.vendorPhone,message=$('#phone-message');
  const upi=e.vendorUpi,upiMessage=$('#upi-message');
+ if(preset)f.querySelector('.vendor-details').addEventListener('invalid',event=>{event.currentTarget.open=true},true);
  function checkUpi(){
   const result=upiCheck(upi.value),error=result.error||'';
   upi.setCustomValidity(error);upi.setAttribute('aria-invalid',String(Boolean(error)));
@@ -1118,6 +1220,7 @@ function editor(id,fromBill=false){
    const index=data.findIndex(x=>x.id===id);
    if(id&&data[index]!==s)return;
    modal.close();
+   if(preset&&!demo&&!data.length)try{localStorage.setItem('ht-lang',t('hi','en'))}catch{}
    change(nameOf(service)+' · '+t('सेव हो गया','Saved'),()=>{
     if(id)data[index]=service;else data.push(service);
     if(!id||s.id===selected)selected=service.id;
@@ -1134,9 +1237,12 @@ function editor(id,fromBill=false){
 }
 function settings(){
  const option=standalone()?'':btn('install',ic('install')+installLabel(),'primary');
- const demoAction=demo?btn('demo',t('डेमो बंद करें','Exit Demo'),'outline'):btn('demo',ic('play',17)+t('डेमो देखें','Try Demo'),'outline');
- const controls=demo?demoAction:demoAction+btn('export',ic('down')+t('हिसाब की कॉपी सेव करें','Save a backup'),'soft')+btn('import',ic('up')+t('कॉपी से हिसाब वापस लाएं','Restore a backup'),'outline')+safetyOptions()+(data.some(s=>s.stopped)?btn('stopped',t('बंद सेवाएँ','Stopped services'),'outline'):'')+btn('reset',ic('trash')+t('सारा हिसाब मिटाएं','Reset all data'),'danger');
- show(t('सेटिंग्स','Settings'),'<div class="stack">'+option+controls+'</div>')
+ const guideButton=btn('demo',ic('play',19)+t('डेमो देखें','Try Demo'),'primary wide');
+ const note='<p class="demo-note">'+t('एक महीने का दूध का बिल खुद बनाकर देखें। असली हिसाब नहीं बदलेगा।','Try a month of milk deliveries. Your own records stay separate.')+'</p>';
+ if(walk?.step===0){show(t('सेटिंग्स','Settings'),'<div class="stack">'+note+guideButton+'</div>');return}
+ const demoAction=demo?btn('demo',t('डेमो बंद करें','Exit Demo'),'outline'):guideButton+note;
+ const controls=demo?demoAction:demoAction+option+btn('export',ic('down')+t('हिसाब की कॉपी सेव करें','Save a backup'),'soft')+btn('import',ic('up')+t('कॉपी से हिसाब वापस लाएं','Restore a backup'),'outline')+safetyOptions()+(data.some(s=>s.stopped)?btn('stopped',t('बंद सेवाएँ','Stopped services'),'outline'):'')+btn('reset',ic('trash')+t('सारा हिसाब मिटाएं','Reset all data'),'danger');
+ show(t('सेटिंग्स','Settings'),'<div class="stack">'+(demo?option+controls:controls)+'</div>')
 }
 function download(blob,name){
  try{
@@ -1313,6 +1419,7 @@ document.addEventListener('click',e=>{
  }
  const el=e.target.closest('[data-act]');if(!el)return;
  const {act,id,day,method,by}=el.dataset,s=active(),item=data.find(v=>v.id===id);
+ if(guideAction(act,el))return;
  if(act==='launch-upi'){
   const service=data.find(v=>v.id===el.dataset.id),value=el.dataset.amount;
   if(!service||!upiAttempt(service,el.dataset.period,value)){e.preventDefault();return}
@@ -1337,9 +1444,7 @@ document.addEventListener('click',e=>{
  case 'hi':case 'en':
   hi=act==='hi';if(!demo)try{localStorage.setItem('ht-lang',act)}catch{}render();hideToast();reveal();break;
  case 'demo':
-  hideToast();
-  if(demo){updateDemoURL(false);if(demoBoot)location.reload();else{demo=false;data=real;selected=startService(data);month=currentPeriod();render();reveal();if(modal.open)modal.close()}}
-  else{real=data;demo=true;data=sample();updateDemoURL(true);selected=data[0]?.id;month=today.slice(0,7);render();reveal();if(modal.open)modal.close()}
+  if(walk?.step===0||!demo)beginGuide();else leaveDemo();
   break;
  case 'settings':settings();break;
  case 'folder':chooseFolder();break;
@@ -1708,7 +1813,7 @@ function initializeRecords(){
  else if(unpack(spare)){recovered=true;finish(unpack(spare))}
  else if(unpack(old))finish(unpack(old));
  else if(unpack(protectedCopy)||unpack(original))finish(unpack(protectedCopy)||unpack(original));
- else if(!storageError&&!started&&!old&&lastRaw===null&&spare===null)finish(defaults());
+ else if(!storageError&&!started&&!old&&lastRaw===null&&spare===null)finish([]);
  else{storageError=true;data=real=[]}
  if(!open)return;
  return open.then(async db=>{
@@ -1741,8 +1846,8 @@ function initializeRecords(){
     lastRaw=current;restored=unpack(current);failed=true
    }
    if(restored){recovered=true;finish(restored)}
-   else if(!failed&&!storageError&&!started&&!old&&start===null&&spare===null&&!latest)finish(defaults());
-   else if(!db&&!storageError&&!started&&!old&&start===null&&spare===null)finish(defaults());
+   else if(!failed&&!storageError&&!started&&!old&&start===null&&spare===null&&!latest)finish([]);
+   else if(!db&&!storageError&&!started&&!old&&start===null&&spare===null)finish([]);
    else storageError=true;
    recovering=false;render();
    if(recovered)toast(t('कॉपी से हिसाब वापस आ गया','Diary recovered from a saved copy'))
@@ -1777,7 +1882,7 @@ async function clearDatabase(name){
 }
 async function prepareDataReset(){
  if(demo)return;
- const hasData=JSON.stringify(data)!==JSON.stringify(defaults());
+ const hasData=data.length>0;
  if(hasData){
   show(t('आख़िरी कॉपी सेव हो रही है','Saving the final backup'),'<p>'+t('डाउनलोड शुरू हो रहा है। इसे पूरा होने दें।','Starting the download. Let it finish.')+'</p>');
   if(!exportDiary(true)){
@@ -1786,7 +1891,7 @@ async function prepareDataReset(){
   await new Promise(resolve=>setTimeout(resolve,800));
   if(!modal.open)return
  }
- confirmDialog(t('पक्का रीसेट करें?','Confirm reset?'),t('सिर्फ़ पहली पाँच सेवाएं बचेंगी।','Only the five default services will remain.'),t('रीसेट करें','Reset all'),resetDiary)
+ confirmDialog(t('पक्का रीसेट करें?','Confirm reset?'),t('सभी सेवाएँ और एंट्री हट जाएँगी। डायरी फिर से खाली खुलेगी।','All services and entries will be removed. Your diary will start empty.'),t('रीसेट करें','Reset all'),resetDiary)
 }
 async function resetDiary(){
  if(demo)return;
@@ -1808,7 +1913,7 @@ async function resetDiary(){
  lastRaw=null;recovering=false;storageError=false;mirrorOK=false;historyOK=false;recovered=false;writeConflict=false;pendingHistory=[];
  if(!database)database=await openHistory();
  if(database)database.onversionchange=()=>{database?.close();database=null;historyOK=false;storageWarning()};
- const ok=change(t('हिसाब रीसेट हुआ','Diary reset'),()=>{data=defaults();selected=data[0]?.id;month=currentPeriod()},true);
+ const ok=change(t('हिसाब रीसेट हुआ','Diary reset'),()=>{data=[];selected=undefined;month=currentPeriod()},true);
  if(!ok){storageError=true;show(t('रीसेट पूरा नहीं हुआ','Reset did not finish'),'<p>'+t('सुरक्षा कॉपी डाउनलोड हुई है। जगह खाली करके फिर कोशिश करें।','The safety copy was downloaded. Free some storage and try again.')+'</p>'+btn('settings',t('वापस','Back'),'soft wide'));return}
  folder=null;folderState='';hideToast();render();toast(t('हिसाब रीसेट हुआ','Diary reset'))
 }
@@ -2522,8 +2627,176 @@ function showReminder(reminders,s){
  }).join('')
 }
 
-const storageReady=demo?(data=real=sample(),selected=data[0]?.id,month=currentPeriod(),Promise.resolve()):initializeRecords();
+// A tour link opens a separate, in-memory diary, even on a returning device.
+let walk=tourLink?{step:0}:null;
+function welcome(){
+ const illustration=`<div class="diary-art" aria-hidden="true">${book}${art('milk',92)}</div>`;
+ $('main').innerHTML=`<section class="welcome card">
+  ${illustration}
+  <div class="welcome-text">
+   <div class="eyebrow">${t('घर का हिसाब','Household diary')}</div>
+   <h2>${t('12 तारीख को दूध आया था?', 'Did the milk come on the 12th?')}</h2>
+   <p>${t('मैंने ये डायरी माँ के लिए बनाई। वो एक बार रेट लिखती हैं और फिर सिर्फ़ उन दिनों पर निशान लगाती हैं जब दूध कम, ज़्यादा या बिल्कुल नहीं आया। महीने का बिल अपने आप बन जाता है।','I made this for my mom. She sets the price once and marks only the days we got extra milk, less milk or none at all. The diary adds up the monthly bill.')}</p>
+   <div class="first-actions">
+    ${btn('settings',ic('settings',20)+t('सेटिंग्स खोलें','Open Settings'),'primary')}
+    ${btn('create-service',ic('plus',19)+t('पहली सेवा जोड़ें','Add my first service'),'outline')}
+   </div>
+   <p class="hint">${ic('play',16)}<span>${t('पहले आज़माने के लिए सेटिंग्स में <strong>डेमो देखें</strong> चुनें।','Choose <strong>Try Demo</strong> in Settings to practice first.')}</span></p>
+   ${tourLink?btn('return-home',t('अपनी डायरी खोलें','Open my diary'),'link'):''}
+  </div>
+ </section>`
+}
+function pickService(){
+ if(demo||storageError||recovering)return;
+ show(t('क्या जोड़ना है?','What do you want to track?'),`<div class="stack">
+  <p>${t('रेट और तारीख जाँचकर सेव करें। फ़ोन नंबर और UPI ID देना ज़रूरी नहीं है।','Check the rate and start date before saving. Phone and UPI details are optional.')}</p>
+  <div class="service-picks">${defaults().map(s=>btn('preset',art(s.icon,38)+nameOf(s),'soft','data-preset="'+s.id+'"')).join('')}${btn('new',art('other',38)+t('कुछ और','Other'),'soft')}</div>
+ </div>`)
+}
+function beginGuide(){
+ if(modal.open)modal.close();
+ hideToast();
+ if(!demo)real=data;
+ demo=true;
+ const period=shift(today,-1).slice(0,7);
+ const milk={...defaults()[0],tracking:period,first:period+'-01'};
+ walk={step:1,period,milk,day:period+'-12'};
+ data=[milk];selected=milk.id;month=period;
+ // Reloading a shared tour starts at the same clean welcome screen.
+ if(!tourLink)updateDemoURL(true);
+ guideStep(1)
+}
+function leaveDemo(add=false){
+ hideToast();
+ if(modal.open)modal.close();
+ if(demoBoot){
+  const url=new URL(location.href);
+  url.searchParams.delete('tour');url.searchParams.delete('demo');
+  if(add)url.searchParams.set('add',t('hi','en'));
+  location.replace(url.href);return
+ }
+ updateDemoURL(false);
+ walk=null;demo=false;data=real;month=currentPeriod();
+ syncRecords();selected=startService(data);
+ render();reveal();
+ if(add)pickService()
+}
+function guideStep(step){
+ walk.step=step;
+ render();
+ const heading=$('main h2');
+ heading?.focus({preventScroll:true});
+ heading?.scrollIntoView?.({block:'nearest'})
+}
+function guideCopy(title,description){
+ return `<div class="guide-copy"><div class="eyebrow">${t('डेमो','Practice')} · ${walk.step} / 3</div>
+ <h2 tabindex="-1">${title}</h2><p>${description}</p></div>`
+}
+function guideNav(){
+ return `<div class="guide-nav">${walk.step>1?btn('guide-back',t('पीछे','Back'),'link'):''}
+ ${btn('explore',t('नमूना डायरी खुद देखें','Explore sample diary'),'link')}</div>`
+}
+function drawGuide(){
+ const {step,milk,period,day}=walk;
+ if(!step){welcome();return}
+ const host=$('main');
+ const b=bill(milk,period);
+ const full=countDays(period),cost=charge(milk.qty,milk.rate);
+ const label=fmt(day),monthLabel=monthTitle(period);
+ const skipped=milk.days[day]===0;
+ const original=bill({...milk,days:{}},period).amount;
+ const delivery=`<div class="guide-service">${art('milk',50)}<div><strong>${nameOf(milk)}</strong><span>${monthLabel}</span></div></div>`;
+ if(step===1){
+  host.innerHTML=`<section class="guide-panel card">
+   <div>${guideCopy(t('एक बार रेट लिखें','Set the rate once'),t('मान लीजिए रोज़ एक लीटर दूध आता है। रेट बदलकर भी देख सकते हैं। सेव करते ही पूरे महीने का हिसाब दिखेगा।','Say we get one litre every morning. Try a different price if you like, then save to see a full month.'))}
+   <p class="hint">${t('यह सिर्फ़ अभ्यास है। आपके हिसाब में कुछ नहीं जुड़ेगा।','This example stays out of your diary.')}</p></div>
+   <form class="guide-form stack" id="guide-rate">${delivery}
+    ${field(t('एक लीटर का रेट (₹)','Price per litre (₹)'),'rate',milk.rate,'type="number" min="0.01" max="9999" step=".01" inputmode="decimal" required')}
+    <div class="guide-line"><span>${t('हर सुबह','Every morning')}</span><strong>${times(1,milk)}</strong></div>
+    <button class="primary wide">${t('सेव करके महीना देखें','Save and see the month')}</button>
+   </form></section>${guideNav()}`;
+  const form=$('#guide-rate');
+  form.onsubmit=e=>{
+   e.preventDefault();
+   if(form.isConnected&&form.reportValidity()){milk.rate=form.elements.rate.valueAsNumber;guideStep(2)}
+  };
+  return
+ }
+ if(step===2){
+  const title=skipped?t('एक दिन का पैसा हट गया','One less day to pay for'):t('12 तारीख को दूध नहीं आया','No milk on the 12th');
+  const note=skipped?t('अब तारीख और रक़म दोनों दिखती हैं। दूधवाले के साथ हिसाब मिलाते समय अंदाज़ा नहीं लगाना पड़ेगा।','The date and the deduction are on the same bill. Mom and the milk vendor can check it together.'):t('सभी दिन अपने आप जुड़ गए हैं। 12 तारीख पर टैप करके उस दिन का दूध हटाएँ।','The usual deliveries are already counted. Tap the 12th to mark the missed delivery.');
+  const days=b.cells.map(c=>{
+   const marked=c.k===day;
+   const content=c.n+(c.status==='skip'?ic('x',13):'');
+   return marked?btn('guide-day',content,'day '+c.status+' guide-date','aria-pressed="'+skipped+'" aria-label="'+label+' · '+(skipped?t('फिर से जोड़ें','Restore delivery'):t('नहीं आया','Mark missed'))+'"'):
+    '<span class="day normal">'+content+'</span>'
+  }).join('');
+  host.innerHTML=`<section class="guide-panel card practice-month">
+   <div>${guideCopy(title,note)}
+    <div class="guide-math" role="status">
+     <div class="guide-line"><span>${dayCount(full)} × ${money(cost)}</span><strong>${money(original)}</strong></div>
+     ${skipped?`<div class="guide-line deduction"><span>${label} · ${missed(milk)}</span><strong>−${money(cost)}</strong></div>`:''}
+     <div class="guide-line due"><span>${dueWord()}</span><strong>${money(b.due)}</strong></div>
+    </div>
+   </div>
+   <div class="practice-calendar">${delivery}
+    <div class="grid" style="--start:${date(period+'-01').getDay()+1}">${weekdayNames().map(w=>'<strong>'+w+'</strong>').join('')}${days}</div>
+    ${skipped?btn('guide-review',t('महीने का बिल देखें','Review monthly bill'),'wide primary'):btn('guide-day',t('12 तारीख को नहीं आया','Mark the 12th as missed'),'wide soft')}
+   </div></section>${guideNav()}`;
+  return
+ }
+ const row=(title,value)=>`<div class="guide-line"><span>${esc(title)}</span><strong>${esc(value)}</strong></div>`;
+ host.innerHTML=`<section class="guide-panel card guide-result">
+  <div>${guideCopy(t('अब हिसाब मिलाना आसान है','Check the bill together'),t('पर्ची में छूटी हुई तारीख भी है। चाहें तो WhatsApp पर भेजें या UPI ऐप में रकम जाँचें। दोनों वैकल्पिक हैं।','The slip shows exactly which day was missed. You can share it on WhatsApp or check the amount in a UPI app. Both are optional.'))}
+   <p class="hint">${t('यहाँ सिर्फ़ झलक दिखेगी। कोई संदेश या पैसा नहीं जाएगा।','Preview only. No message or money will be sent.')}</p>
+  </div>
+  <div class="practice-slip">${delivery}${row(t('कुल दूध','Delivered'),times(b.total,milk))}${row(missed(milk),label)}
+   ${row(times(b.total,milk)+' × '+money(milk.rate),money(b.amount))}<div class="due">${row(dueWord(),money(b.due))}</div>
+   <div class="preview-pair">${btn('guide-chat',ic('wa',19)+t('WhatsApp देखें','WhatsApp preview'),'soft')}${btn('guide-upi',t('UPI देखें','UPI preview'),'outline')}</div>
+   ${btn('create-service',ic('plus',18)+t('अपनी सेवा जोड़ें','Add my own service'),'primary wide')}
+  </div></section>${guideNav()}`
+}
+function guidePreview(chat){
+ const {milk,period}=walk,b=bill(milk,period);
+ const content=chat?`<div class="guide-message">${esc(billText(receiptLines(milk,b)))}</div>
+ <p>${t('अपनी डायरी में दूधवाले का नंबर एक बार सेव करें। फिर बिल से सीधे उनकी चैट खोलकर संदेश जाँच सकते हैं।','Save the vendor’s number once in your diary. Next month, open their chat with the bill filled in and review it before sending.')}</p>`:
+ `<div class="guide-message"><strong>${t('दूधवाला · उदाहरण','Milk vendor · Example')}</strong><div class="amount">${money(b.due)}</div>${monthTitle(period)}</div>
+ <p>${t('अपनी डायरी में UPI ID सेव करने पर बिल की रकम अपने आप भर जाती है। अपने UPI ऐप में नाम और रकम जाँचकर ही भुगतान करें।','With a saved UPI ID, the bill amount is filled in for you. Check the recipient and amount in your UPI app before you approve a payment.')}</p>`;
+ show(chat?t('WhatsApp संदेश का नमूना','WhatsApp preview'):t('UPI का नमूना','UPI preview'),`<div class="stack"><small class="muted">${t('सिर्फ़ डेमो · कुछ भी नहीं भेजा जाएगा','Demo only · Nothing will be sent')}</small>${content}${btn('close',t('बिल पर लौटें','Back to bill'),'primary')}</div>`)
+}
+function guideAction(act,el){
+ switch(act){
+ case 'create-service':if(demo)leaveDemo(true);else pickService();return true;
+ case 'return-home':leaveDemo();return true;
+ case 'preset':{
+  const item=defaults().find(s=>s.id===el.dataset.preset);
+  if(item&&!demo)editor('',false,item);
+  return true
+ }
+ case 'guide-day':{
+  const {milk,day}=walk;
+  if(milk.days[day]===0)delete milk.days[day];else milk.days[day]=0;
+  guideStep(2);return true
+ }
+ case 'guide-review':guideStep(3);return true;
+ case 'guide-back':guideStep(walk.step-1);return true;
+ case 'guide-chat':case 'guide-upi':guidePreview(act==='guide-chat');return true;
+ case 'explore':
+  walk=null;month=currentPeriod();data=sample();selected=data[0].id;
+  updateDemoURL(true);render();reveal();return true
+ }
+ return false
+}
+
+const storageReady=tourLink?Promise.resolve():demo?(data=real=sample(),selected=data[0]?.id,month=currentPeriod(),Promise.resolve()):initializeRecords();
 render();reveal();
+if(!demo&&['en','hi'].includes(params.get('add')))Promise.resolve(storageReady).then(()=>{
+ updateDemoURL(false);
+ if(!storageError&&!modal.open){
+  hi=params.get('add')==='hi';
+  render();pickService()
+ }
+});
 </script>
 <!--
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)

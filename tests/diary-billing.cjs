@@ -11,6 +11,7 @@ const run=code=>w.eval(code),el=q=>w.document.querySelector(q);
 const act=(a,root='')=>{const x=el(root+' [data-act="'+a+'"]');assert.ok(x,a);x.click()};
 const type=value=>{el('#amount').value=value;el('#amount').dispatchEvent(new w.Event('input'))};
 const submit=()=>el('#quantity').requestSubmit();
+w.eval('('+require('./household.js')+')()');
 try{
  const bill=run('bill'),milk=run('defaults()[0]');
  let checked=0;

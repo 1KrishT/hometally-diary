@@ -17,7 +17,8 @@ function setTheme(theme){
  document.documentElement.dataset.theme=theme;
  document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#FAF8F3':'#181715';
 }
-try{if(new URLSearchParams(location.search).get('demo')!=='1'&&localStorage.getItem('ht-theme')==='light')setTheme('light')}catch{}
+const params=new URLSearchParams(location.search),tourLink=params.get('tour')==='1';
+try{if(!tourLink&&params.get('demo')!=='1'&&localStorage.getItem('ht-theme')==='light')setTheme('light')}catch{}
 </script>
 <title>HomeTally • घर का हिसाब</title>
 <meta name="description" content="A household calendar for deliveries, bills, leave and recharges. घर का हिसाब हिंदी या English में रखें।">
@@ -44,8 +45,16 @@ try{if(new URLSearchParams(location.search).get('demo')!=='1'&&localStorage.getI
 @ROUTINE@
 @LEDGER@
 @TOOLS@
-const storageReady=demo?(data=real=sample(),selected=data[0]?.id,month=currentPeriod(),Promise.resolve()):initializeRecords();
+@GUIDE@
+const storageReady=tourLink?Promise.resolve():demo?(data=real=sample(),selected=data[0]?.id,month=currentPeriod(),Promise.resolve()):initializeRecords();
 render();reveal();
+if(!demo&&['en','hi'].includes(params.get('add')))Promise.resolve(storageReady).then(()=>{
+ updateDemoURL(false);
+ if(!storageError&&!modal.open){
+  hi=params.get('add')==='hi';
+  render();pickService()
+ }
+});
 </script>
 <!--
 @LICENSES@

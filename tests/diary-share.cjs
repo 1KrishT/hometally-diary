@@ -15,7 +15,7 @@ const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');
     return Promise.reject(new DOMException('cancelled','AbortError'))
    }
   });
-  await page.clock.setFixedTime(new Date('2028-03-16T08:00:00+05:30'));await page.goto(url);
+  await page.clock.setFixedTime(new Date('2028-03-16T08:00:00+05:30'));await page.goto(url);await page.evaluate(()=>storageReady);await page.evaluate(require('./household.js'));
   const act=a=>page.locator('[data-act="'+a+'"]').first().click();
   await act('edit');await page.fill('[name=rate]','65');await page.fill('[name=vendorPhone]','9876500001');
   await page.click('#service .primary');await act('pay');await page.fill('[name=sum]','900');await page.click('[data-method=UPI]');

@@ -28,6 +28,7 @@ async function boot(){
 }
 (async()=>{
  let a=await boot();
+ a.run('('+require('./household.js')+')()');
  a.act('skipToday');await a.flush();const first=records.get(key);
  assert.equal(first,records.get(mirror));
  assert.equal(a.run('active().days[today]'),0);
@@ -39,11 +40,13 @@ async function boot(){
  a.act('settings');a.act('reset');a.act('confirm');
  await new Promise(resolve=>setTimeout(resolve,850));assert.ok(downloads>0);a.act('confirm');
  await new Promise(resolve=>setTimeout(resolve,100));await a.flush();assert.notEqual(records.get(key),first);
+ assert.deepEqual(JSON.parse(records.get(key)).services,[]);
+ assert.ok(a.el('.welcome'));
  const versions=await a.run('listCopies()');
  assert.equal(versions.some(e=>e.raw===first),false);
  a.run('restorePrompt('+JSON.stringify(first)+')');a.act('confirm');
  assert.equal(records.get(key),first);
- a.act('settings');a.act('demo');a.run('targetDay=today;saveDay(9)');a.act('demo');
+ a.act('settings');a.act('demo');a.act('explore');a.run('targetDay=today;saveDay(9)');a.act('demo');
  await a.flush();assert.equal(records.get(key),first);
  failWrite=true;a.run('targetDay=today;saveDay(2)');
  assert.equal(records.get(key),first);assert.equal(a.run('active().days[today]'),0);

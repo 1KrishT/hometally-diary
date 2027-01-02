@@ -1,5 +1,5 @@
 // Generated cache ID changes with any shell or service worker change.
-const revision='751c014d48644a6a';
+const revision='ba3bdc4a1f2a9c61';
 // Other editions can share a GitHub Pages origin. Only clean our own scope.
 const scopePath=new URL(self.registration.scope).pathname;
 const prefix=scopePath==='/'?'hometally-v':'hometally-diary:'+scopePath+':';

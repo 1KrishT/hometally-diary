@@ -11,6 +11,7 @@ const fill=(name,value)=>{
  input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}))
 };
 const save=()=>el('#service').requestSubmit();
+w.eval('('+require('./household.js')+')()');
 try{
  const check=run('mobileCheck');
  for(const digit of '0123456789')assert.ok(check(digit.repeat(10)).error);

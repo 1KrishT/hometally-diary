@@ -13,6 +13,7 @@ function pause(start,end,resume=false){
  f.elements.start.value=start;f.elements.end.value=end;
  el('[value="news"]').click();submit('#pause')
 }
+w.eval('('+require('./household.js')+')()');
 try{
  run('today="2028-02-01";month="2028-02";data.forEach(s=>s.tracking="2028-01");render()');
  act('edit');el('.weekdays input[value="1"]').click();el('[name="rate"]').value='65';submit('#service');

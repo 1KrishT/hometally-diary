@@ -11,6 +11,7 @@ const click=q=>el(q).click();
 const list=(action,id='')=>click('dialog [data-act="'+action+'"]'+(id?'[data-id="'+id+'"]':''));
 const input=(field,val)=>el('[name="'+field+'"]').value=val;
 const totals=()=>Array.from(w.document.querySelectorAll('.ledger-totals strong'),node=>node.textContent);
+w.eval('('+require('./household.js')+')()');
 try{
  run('today="2028-03-03";month="2028-03";data.forEach(s=>s.tracking="2028-02");render()');
  act('en');

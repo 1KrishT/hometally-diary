@@ -2,7 +2,11 @@
 
 I made HomeTally for my mom so she can check the milk bill at the end of the month without trying to remember which mornings the milk didn’t come.
 
-**[Open HomeTally](https://1krisht.github.io/hometally-diary/)** · [Try it with sample entries](https://1krisht.github.io/hometally-diary/?demo=1)
+**[Walk through a milk bill](https://1krisht.github.io/hometally-diary/?tour=1)** · [Open HomeTally](https://1krisht.github.io/hometally-diary/)
+
+Choose **Open Settings → Try Demo**. Set the price of a litre, then tap the 12th to mark a missed delivery. Watch the bill drop by exactly one day’s price. The WhatsApp and UPI previews let you check the dates and amount without sending a message or making a payment.
+
+The walkthrough starts fresh each time you open its link. Choose **Add my own service** to start keeping your own records. The example stays separate.
 
 ## दूध का हिसाब
 

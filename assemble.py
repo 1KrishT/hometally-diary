@@ -1,7 +1,7 @@
 from pathlib import Path
 from base64 import b64encode
 out=Path('layout.html').read_text()
-for key,file in [('STYLE','style.css'),('ICONS','art.js'),('APP','app.js'),('PWA','pwa.js'),('SAFETY','safety.js'),('ROUTINE','routine.js'),('LEDGER','ledger.js'),('TOOLS','tools.js')]:
+for key,file in [('STYLE','style.css'),('ICONS','art.js'),('APP','app.js'),('PWA','pwa.js'),('SAFETY','safety.js'),('ROUTINE','routine.js'),('LEDGER','ledger.js'),('TOOLS','tools.js'),('GUIDE','guide.js')]:
  out=out.replace('@'+key+'@',Path(file).read_text())
 for name in ['hi','nu']:
  out=out.replace('FONT'+name.upper(),b64encode(Path('fonts/'+name+'.woff').read_bytes()).decode())

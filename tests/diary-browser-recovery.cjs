@@ -13,7 +13,7 @@ const html=require('node:fs').readFileSync(require.resolve('../dist/index.html')
   page.setDefaultTimeout(9000);
   const ready=async p=>{await p.waitForSelector('.day.now');await p.evaluate(()=>storageReady);await p.evaluate(()=>revisionQueue)};
   const act=a=>page.locator('[data-act="'+a+'"]').first().click();
-  await page.goto(url);await ready(page);
+  await page.goto(url);await page.evaluate(()=>storageReady);await page.evaluate(require('./household.js'));await ready(page);
   await act('pause');
   await page.locator('#pause .primary').click();
   await page.waitForSelector('.now.paused');

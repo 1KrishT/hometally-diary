@@ -14,7 +14,7 @@ const html=fs.readFileSync(require.resolve('../dist/index.html'),'utf8');
   });
   const url='https://rollover.invalid/';
   await ctx.route('**/*',r=>r.request().url()===url?r.fulfill({contentType:'text/html',body:html}):r.abort());
-  await page.clock.setFixedTime(new Date('2028-03-16T08:00:00+05:30'));await page.goto(url);await page.evaluate(()=>window.eval('storageReady'));
+  await page.clock.setFixedTime(new Date('2028-03-16T08:00:00+05:30'));await page.goto(url);await page.evaluate(()=>storageReady);await page.evaluate(require('./household.js'));
   await page.evaluate(()=>window.eval('today="2028-03-16";month="2028-03";hi=false;const milk=data.find(s=>s.id==="milk");milk.tracking="2028-01";milk.days["2028-01-01"]=0;milk.payments=[{id:"jan-part",month:"2028-01",date:"2028-01-31",method:"Cash",value:100000}];selected="milk";render()'));
   const due=await page.evaluate(()=>bill(active()).due);
   const prior=await page.evaluate(()=>bill(active()).brought);

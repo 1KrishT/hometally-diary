@@ -17,7 +17,7 @@ function money(n){
 }
 const round=n=>Math.round(n*1000)/1000;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
-let today=key(new Date()),month=today.slice(0,7),demo=new URLSearchParams(location.search).get('demo')==='1',demoBoot=demo,hi=true,undo=null,timeout,selected,storageError=false,pendingUPI=null;
+let today=key(new Date()),month=today.slice(0,7),demo=tourLink||params.get('demo')==='1',demoBoot=demo,hi=!tourLink,undo=null,timeout,selected,storageError=false,pendingUPI=null;
 const t=(h,e)=>hi?h:e;
 // Reuse the small set of date formats across all 31 calendar cells.
 const formats=new Map();
@@ -208,11 +208,13 @@ function themeButton(){
 function header(){
  installUI();updateUI();
  document.documentElement.lang=t('hi','en');document.title=t('HomeTally • घर का हिसाब','HomeTally');
- $('#banner').innerHTML=demo?`<div class="demo">${t('डेमो मोड','Demo Mode')} • ${btn('demo',t('डेमो बंद करें','Exit Demo'))}</div>`:storageError?`<div class="demo">${t('हिसाब सेव नहीं हो रहा। सेटिंग्स में कॉपी जाँचें।','Unable to save. Check backups in Settings.')}</div>`:'';
+ $('#banner').innerHTML=walk?.step===0?'':demo?`<div class="demo">${t('डेमो मोड','Demo Mode')} • ${btn('demo',t('डेमो बंद करें','Exit Demo'))}</div>`:storageError?`<div class="demo">${t('हिसाब सेव नहीं हो रहा। सेटिंग्स में कॉपी जाँचें।','Unable to save. Check backups in Settings.')}</div>`:'';
  $('header').innerHTML=`<div class="brand">${art('home',36)}<h1>HomeTally</h1>${t('<span><b>• </b>घर का हिसाब</span>','')}</div>
  <div class="top"><div class="lang">${btn('hi','हिंदी',hi?'chosen':'','aria-pressed="'+hi+'"')}${btn('en','EN',!hi?'chosen':'','aria-pressed="'+!hi+'"')}</div>
  ${themeButton()}${iconBtn('settings','settings',t('सेटिंग्स','Settings'),'settings')}</div>`;
  const nav=$('nav'),x=nav.scrollLeft;
+ nav.hidden=Boolean(walk)||!data.length;
+ if(nav.hidden){nav.replaceChildren();return}
  nav.innerHTML=data.filter(s=>!s.stopped||s.id===selected).map(s=>btn('select',art(s.icon,34)+esc(nameOf(s)),'pill '+(s.id===selected?'current':''),`data-id="${s.id}" aria-pressed="${s.id===selected}"`)).join('')+btn('new',ic('plus',20)+t('नया जोड़ें','Add New'),'pill add');
  nav.scrollLeft=x
 }
@@ -311,8 +313,11 @@ function render(){
  $('#renewals').replaceChildren();
  if(recovering){$('main').innerHTML='<p class="empty">'+t('हिसाब खुल रहा है…','Opening diary…')+'</p>';return}
  header();storageWarning();
+ $('main').classList.toggle('guided',Boolean(walk));
+ if(walk){drawGuide();return}
  if(storageError&&!demo&&!data.length){$('main').innerHTML='<div class="empty">'+btn('settings',t('पुराना हिसाब खोलें','Recover your diary'),'soft')+'</div>';return}
  const s=active(),reminders=data.filter(x=>x.type==='remind'&&!x.stopped);
+ if(!s&&!data.length&&!demo){welcome();return}
  if(!s){$('main').innerHTML='<section class="card empty">'+btn('new',ic('plus')+t('नया जोड़ें','Add New'),'primary')+'</section>';return}
  const bills=new Map();
  for(const service of data)if(relevant(service,month))bills.set(service.id,bill(service));
@@ -332,6 +337,7 @@ function show(title,content){
 function updateDemoURL(on){
  try{
   const url=new URL(location.href);
+  url.searchParams.delete('tour');url.searchParams.delete('add');
   if(on)url.searchParams.set('demo','1');else url.searchParams.delete('demo');
   history.replaceState(null,'',url.pathname+url.search+url.hash)
  }catch{}
@@ -451,8 +457,8 @@ function serviceLabels(s,title,measure){
  }
  return labels
 }
-function editor(id,fromBill=false){
- const s=id?data.find(x=>x.id===id):{...defaults()[0],id:'',hi:'',en:'',unitHi:'',unitEn:'',rate:'',icon:'other',vendorName:'',vendorPhone:''};
+function editor(id,fromBill=false,preset=null){
+ const s=id?data.find(x=>x.id===id):preset?{...preset,id:''}:{...defaults()[0],id:'',hi:'',en:'',unitHi:'',unitEn:'',rate:'',icon:'other',vendorName:'',vendorPhone:''};
  if(!s||(fromBill&&s!==active()))return;
  const titleKey=t('hi','en'),unitKey=t('unitHi','unitEn');
  const decimal='type="number" inputmode="decimal" min="0" step=".01" max="99999999" required';
@@ -469,11 +475,13 @@ function editor(id,fromBill=false){
  ${field(t('महीने में कितनी छुट्टी बिना कटौती?','Free leave days per month'),'free',s.free,'type="number" inputmode="numeric" min="0" max="31" required')}
  </div>
  <div data-kind="remind" class="stack">${field(t('कितने महीने में?','Cycle in months'),'cycle',s.cycle,'type="number" inputmode="numeric" min="1" max="120" required')}${field(t('पिछली बार कब भरा?','Last paid date'),'last',s.last,'type="date" max="'+today+'" min="1900-01-01"')}</div>
+ ${preset?'<details class="weekly vendor-details"><summary>'+t('WhatsApp और UPI (ज़रूरी नहीं)','WhatsApp and UPI (optional)')+'</summary><div class="stack">':''}
  ${field(t('किसे पैसे देते हैं? (ज़रूरी नहीं)','Vendor name (optional)'),'vendorName','','autocomplete="off" maxlength="60"')}
  ${field(t('उनका UPI ID (ज़रूरी नहीं)','Vendor UPI ID (optional)'),'vendorUpi','','type="text" inputmode="email" autocomplete="off" maxlength="100" placeholder="name@okaxis" aria-describedby="upi-help upi-message"')}
  <small id="upi-help" class="muted">${t('जैसे name@okaxis या 9876543210@ybl','e.g., name@okaxis or 9876543210@ybl')}</small><small id="upi-message" role="status" hidden></small>
  ${field(t('उनका फ़ोन नंबर (ज़रूरी नहीं)','Vendor phone number (optional)'),'vendorPhone','','type="tel" autocomplete="off" inputmode="numeric" aria-describedby="phone-message" placeholder="'+t('10 अंक, बिना +91','10 digits, no +91')+'"')}
  <small id="phone-message" role="status" hidden></small>
+ ${preset?'</div></details>':''}
  ${s.legacyContact?`<small class="muted">${t('पुराना नंबर','Previous number')} · ${esc(s.legacyContact)}. ${t('कॉल और चैट के लिए यह नंबर बंद है।','Calls and direct chats are disabled for this number.')}</small>`:''}
  <button class="primary wide">${t('सेव करें','Save')}</button>
  ${s.contacts?.length?'<details class="weekly"><summary>'+t('पुराने संपर्क','Previous contacts')+'</summary>'+s.contacts.map(c=>'<p>'+esc(c.name)+' · '+esc(c.phone)+' · '+shortDate(c.until)+'</p>').join('')+'</details>':''}
@@ -509,6 +517,7 @@ function editor(id,fromBill=false){
  }
  const phone=e.vendorPhone,message=$('#phone-message');
  const upi=e.vendorUpi,upiMessage=$('#upi-message');
+ if(preset)f.querySelector('.vendor-details').addEventListener('invalid',event=>{event.currentTarget.open=true},true);
  function checkUpi(){
   const result=upiCheck(upi.value),error=result.error||'';
   upi.setCustomValidity(error);upi.setAttribute('aria-invalid',String(Boolean(error)));
@@ -566,6 +575,7 @@ function editor(id,fromBill=false){
    const index=data.findIndex(x=>x.id===id);
    if(id&&data[index]!==s)return;
    modal.close();
+   if(preset&&!demo&&!data.length)try{localStorage.setItem('ht-lang',t('hi','en'))}catch{}
    change(nameOf(service)+' · '+t('सेव हो गया','Saved'),()=>{
     if(id)data[index]=service;else data.push(service);
     if(!id||s.id===selected)selected=service.id;
@@ -582,9 +592,12 @@ function editor(id,fromBill=false){
 }
 function settings(){
  const option=standalone()?'':btn('install',ic('install')+installLabel(),'primary');
- const demoAction=demo?btn('demo',t('डेमो बंद करें','Exit Demo'),'outline'):btn('demo',ic('play',17)+t('डेमो देखें','Try Demo'),'outline');
- const controls=demo?demoAction:demoAction+btn('export',ic('down')+t('हिसाब की कॉपी सेव करें','Save a backup'),'soft')+btn('import',ic('up')+t('कॉपी से हिसाब वापस लाएं','Restore a backup'),'outline')+safetyOptions()+(data.some(s=>s.stopped)?btn('stopped',t('बंद सेवाएँ','Stopped services'),'outline'):'')+btn('reset',ic('trash')+t('सारा हिसाब मिटाएं','Reset all data'),'danger');
- show(t('सेटिंग्स','Settings'),'<div class="stack">'+option+controls+'</div>')
+ const guideButton=btn('demo',ic('play',19)+t('डेमो देखें','Try Demo'),'primary wide');
+ const note='<p class="demo-note">'+t('एक महीने का दूध का बिल खुद बनाकर देखें। असली हिसाब नहीं बदलेगा।','Try a month of milk deliveries. Your own records stay separate.')+'</p>';
+ if(walk?.step===0){show(t('सेटिंग्स','Settings'),'<div class="stack">'+note+guideButton+'</div>');return}
+ const demoAction=demo?btn('demo',t('डेमो बंद करें','Exit Demo'),'outline'):guideButton+note;
+ const controls=demo?demoAction:demoAction+option+btn('export',ic('down')+t('हिसाब की कॉपी सेव करें','Save a backup'),'soft')+btn('import',ic('up')+t('कॉपी से हिसाब वापस लाएं','Restore a backup'),'outline')+safetyOptions()+(data.some(s=>s.stopped)?btn('stopped',t('बंद सेवाएँ','Stopped services'),'outline'):'')+btn('reset',ic('trash')+t('सारा हिसाब मिटाएं','Reset all data'),'danger');
+ show(t('सेटिंग्स','Settings'),'<div class="stack">'+(demo?option+controls:controls)+'</div>')
 }
 function download(blob,name){
  try{
@@ -761,6 +774,7 @@ document.addEventListener('click',e=>{
  }
  const el=e.target.closest('[data-act]');if(!el)return;
  const {act,id,day,method,by}=el.dataset,s=active(),item=data.find(v=>v.id===id);
+ if(guideAction(act,el))return;
  if(act==='launch-upi'){
   const service=data.find(v=>v.id===el.dataset.id),value=el.dataset.amount;
   if(!service||!upiAttempt(service,el.dataset.period,value)){e.preventDefault();return}
@@ -785,9 +799,7 @@ document.addEventListener('click',e=>{
  case 'hi':case 'en':
   hi=act==='hi';if(!demo)try{localStorage.setItem('ht-lang',act)}catch{}render();hideToast();reveal();break;
  case 'demo':
-  hideToast();
-  if(demo){updateDemoURL(false);if(demoBoot)location.reload();else{demo=false;data=real;selected=startService(data);month=currentPeriod();render();reveal();if(modal.open)modal.close()}}
-  else{real=data;demo=true;data=sample();updateDemoURL(true);selected=data[0]?.id;month=today.slice(0,7);render();reveal();if(modal.open)modal.close()}
+  if(walk?.step===0||!demo)beginGuide();else leaveDemo();
   break;
  case 'settings':settings();break;
  case 'folder':chooseFolder();break;

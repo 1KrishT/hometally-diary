@@ -12,7 +12,8 @@ async function render(page,initial={}){
    values, getItem:key=>values[key]??null, setItem:(key,v)=>values[key]=String(v),removeItem:key=>delete values[key]
   }});
  },initial);
- await page.setContent(html)
+ await page.setContent(html);
+ await page.evaluate(()=>storageReady);await page.evaluate(require('./household.js'))
 }
 async function test(browser,width,height){
  const mobile=width<700;
@@ -88,7 +89,7 @@ async function test(browser,width,height){
  await act('new');assert.equal(await phone.inputValue(),'');
  await find('[name=en]').fill('Bread');await find('[name=rate]').fill('35');await click('#service .primary');
  await click('.service .edit');await act('delete');await act('confirm');await act('undo');
- await select('milk');await act('settings');await click('dialog [data-act=demo]');await fit('Demo');
+ await select('milk');await act('settings');await click('dialog [data-act=demo]');await fit('Demo');await act('explore');
  await act('settings');assert.equal(await find('dialog [data-act=import]').count(),0);assert.equal(await find('dialog [data-act=reset]').count(),0);await act('close');
  await select('water');assert.equal(await find('.call').getAttribute('href'),'tel:+910000000002');
  await select('maid');assert.equal(await find('.call').count(),0);

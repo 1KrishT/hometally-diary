@@ -163,7 +163,7 @@ function initializeRecords(){
  else if(unpack(spare)){recovered=true;finish(unpack(spare))}
  else if(unpack(old))finish(unpack(old));
  else if(unpack(protectedCopy)||unpack(original))finish(unpack(protectedCopy)||unpack(original));
- else if(!storageError&&!started&&!old&&lastRaw===null&&spare===null)finish(defaults());
+ else if(!storageError&&!started&&!old&&lastRaw===null&&spare===null)finish([]);
  else{storageError=true;data=real=[]}
  if(!open)return;
  return open.then(async db=>{
@@ -196,8 +196,8 @@ function initializeRecords(){
     lastRaw=current;restored=unpack(current);failed=true
    }
    if(restored){recovered=true;finish(restored)}
-   else if(!failed&&!storageError&&!started&&!old&&start===null&&spare===null&&!latest)finish(defaults());
-   else if(!db&&!storageError&&!started&&!old&&start===null&&spare===null)finish(defaults());
+   else if(!failed&&!storageError&&!started&&!old&&start===null&&spare===null&&!latest)finish([]);
+   else if(!db&&!storageError&&!started&&!old&&start===null&&spare===null)finish([]);
    else storageError=true;
    recovering=false;render();
    if(recovered)toast(t('कॉपी से हिसाब वापस आ गया','Diary recovered from a saved copy'))
@@ -232,7 +232,7 @@ async function clearDatabase(name){
 }
 async function prepareDataReset(){
  if(demo)return;
- const hasData=JSON.stringify(data)!==JSON.stringify(defaults());
+ const hasData=data.length>0;
  if(hasData){
   show(t('आख़िरी कॉपी सेव हो रही है','Saving the final backup'),'<p>'+t('डाउनलोड शुरू हो रहा है। इसे पूरा होने दें।','Starting the download. Let it finish.')+'</p>');
   if(!exportDiary(true)){
@@ -241,7 +241,7 @@ async function prepareDataReset(){
   await new Promise(resolve=>setTimeout(resolve,800));
   if(!modal.open)return
  }
- confirmDialog(t('पक्का रीसेट करें?','Confirm reset?'),t('सिर्फ़ पहली पाँच सेवाएं बचेंगी।','Only the five default services will remain.'),t('रीसेट करें','Reset all'),resetDiary)
+ confirmDialog(t('पक्का रीसेट करें?','Confirm reset?'),t('सभी सेवाएँ और एंट्री हट जाएँगी। डायरी फिर से खाली खुलेगी।','All services and entries will be removed. Your diary will start empty.'),t('रीसेट करें','Reset all'),resetDiary)
 }
 async function resetDiary(){
  if(demo)return;
@@ -263,7 +263,7 @@ async function resetDiary(){
  lastRaw=null;recovering=false;storageError=false;mirrorOK=false;historyOK=false;recovered=false;writeConflict=false;pendingHistory=[];
  if(!database)database=await openHistory();
  if(database)database.onversionchange=()=>{database?.close();database=null;historyOK=false;storageWarning()};
- const ok=change(t('हिसाब रीसेट हुआ','Diary reset'),()=>{data=defaults();selected=data[0]?.id;month=currentPeriod()},true);
+ const ok=change(t('हिसाब रीसेट हुआ','Diary reset'),()=>{data=[];selected=undefined;month=currentPeriod()},true);
  if(!ok){storageError=true;show(t('रीसेट पूरा नहीं हुआ','Reset did not finish'),'<p>'+t('सुरक्षा कॉपी डाउनलोड हुई है। जगह खाली करके फिर कोशिश करें।','The safety copy was downloaded. Free some storage and try again.')+'</p>'+btn('settings',t('वापस','Back'),'soft wide'));return}
  folder=null;folderState='';hideToast();render();toast(t('हिसाब रीसेट हुआ','Diary reset'))
 }
